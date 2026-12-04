@@ -13,11 +13,7 @@
 :root {
   --bg-top: #eaf7fb;
   --bg-bot: #b9dfea;
-  --blob-1: rgba(120, 220, 230, .55);
-  --blob-2: rgba(140, 170, 255, .40);
-  --blob-3: rgba(255, 210, 190, .45);
-  --glass: rgba(255, 255, 255, .55);
-  --glass-2: rgba(255, 255, 255, .72);
+  --glass: #ffffff;
   --tile: rgba(255, 255, 255, .80);
   --tile-hi: rgba(255, 255, 255, .96);
   --field: rgba(255, 255, 255, .6);
@@ -29,24 +25,13 @@
   --accent: #0b8a99;
   --accent-2: #3a7bd5;
   --shadow: 0 1px 1px rgba(10,50,70,.04), 0 12px 32px -12px rgba(10,60,80,.22);
-  --wave-1: rgba(255, 255, 255, .30);
-  --wave-2: rgba(120, 200, 215, .22);
-  --wave-3: rgba(60, 160, 185, .22);
-  --wave-4: rgba(20, 120, 150, .26);
-  --wave-line: rgba(255, 255, 255, .7);
-  --contour: rgba(255, 255, 255, .0);
-  --bubble: rgba(255, 255, 255, .8);
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg-top: #071a26;
     --bg-bot: #04101a;
-    --blob-1: rgba(30, 160, 180, .35);
-    --blob-2: rgba(70, 90, 220, .30);
-    --blob-3: rgba(30, 200, 160, .18);
-    --glass: rgba(20, 45, 60, .45);
-    --glass-2: rgba(30, 60, 78, .6);
+    --glass: #0d2633;
     --tile: rgba(20, 44, 58, .78);
     --tile-hi: rgba(30, 62, 80, .92);
     --field: rgba(120, 200, 215, .10);
@@ -58,24 +43,13 @@
     --accent: #4fd8e0;
     --accent-2: #7aa7ff;
     --shadow: 0 1px 1px rgba(0,0,0,.2), 0 16px 40px -14px rgba(0,0,0,.6);
-    --wave-1: rgba(60, 180, 200, .06);
-    --wave-2: rgba(40, 150, 180, .09);
-    --wave-3: rgba(30, 120, 160, .13);
-    --wave-4: rgba(20, 90, 130, .2);
-    --wave-line: rgba(120, 230, 240, .25);
-    --contour: rgba(0,0,0,0);
-    --bubble: rgba(160, 235, 245, .45);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg-top: #071a26;
   --bg-bot: #04101a;
-  --blob-1: rgba(30, 160, 180, .35);
-  --blob-2: rgba(70, 90, 220, .30);
-  --blob-3: rgba(30, 200, 160, .18);
-  --glass: rgba(20, 45, 60, .45);
-  --glass-2: rgba(30, 60, 78, .6);
+  --glass: #0d2633;
   --tile: rgba(20, 44, 58, .78);
   --tile-hi: rgba(30, 62, 80, .92);
   --field: rgba(120, 200, 215, .10);
@@ -87,35 +61,21 @@
   --accent: #4fd8e0;
   --accent-2: #7aa7ff;
   --shadow: 0 1px 1px rgba(0,0,0,.2), 0 16px 40px -14px rgba(0,0,0,.6);
-  --wave-1: rgba(60, 180, 200, .06);
-  --wave-2: rgba(40, 150, 180, .09);
-  --wave-3: rgba(30, 120, 160, .13);
-  --wave-4: rgba(20, 90, 130, .2);
-  --wave-line: rgba(120, 230, 240, .25);
-  --contour: rgba(0,0,0,0);
-  --bubble: rgba(160, 235, 245, .45);
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
-  background:
-    radial-gradient(600px 420px at 12% 18%, var(--blob-1), transparent 70%),
-    radial-gradient(560px 460px at 88% 8%, var(--blob-2), transparent 70%),
-    radial-gradient(520px 380px at 70% 70%, var(--blob-3), transparent 70%),
-    linear-gradient(180deg, var(--bg-top), var(--bg-bot));
-  background-attachment: fixed;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bot));
   color: var(--text);
   font: 15px/1.5 "Plus Jakarta Sans", system-ui, sans-serif;
   min-height: 100vh; overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-#scene { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 .wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 .glass {
   background: var(--glass);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
   border: 1px solid var(--glass-edge);
   box-shadow: var(--shadow);
 }
@@ -157,7 +117,6 @@ main { padding: 10px 0 40px; }
   position: relative; display: flex; align-items: center; gap: 14px;
   min-height: 72px; padding: 12px 12px 12px 14px; border-radius: 18px;
   background: var(--tile);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
   border: 1px solid var(--glass-edge); box-shadow: var(--shadow);
   transition: transform .18s cubic-bezier(.2,.8,.2,1), background .18s ease, border-color .18s ease;
 }
@@ -205,7 +164,6 @@ footer a { color: var(--muted); }
 </style>
 </head>
 <body>
-<canvas id="scene" aria-hidden="true"></canvas>
 <div class="wrap">
   <header>
     <div class="bar glass">
@@ -343,7 +301,6 @@ function load(key) {
 const pins = new Set(Array.isArray(load(PINS_KEY)) ? load(PINS_KEY) : []);
 
 /* ---------- theme ---------- */
-const themeListeners = [];
 (function initTheme() {
   const saved = load('tools-launcher:theme');
   if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
@@ -353,94 +310,9 @@ const themeListeners = [];
     const next = cur === 'dark' ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
     store('tools-launcher:theme', next);
-    themeListeners.forEach((fn) => fn());
   });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => themeListeners.forEach((fn) => fn()));
 })();
 
-/* ---------- background: swell, depth contours and bubbles, drawn on a canvas ---------- */
-(function scene() {
-  const cv = $('scene'), ctx = cv.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  let W = 0, H = 0, col = {}, bubbles = [], t = 0, last = 0;
-
-  // back → front; y is the wave's rest line as a fraction of the viewport height
-  const WAVES = [
-    { y: .70, amp: 16, len: 260, sp: .010, c: '--wave-1' },
-    { y: .76, amp: 14, len: 200, sp: -.014, c: '--wave-2' },
-    { y: .83, amp: 12, len: 160, sp: .018, c: '--wave-3' },
-    { y: .90, amp: 10, len: 120, sp: -.022, c: '--wave-4' },
-  ];
-  const bubble = (bottom) => ({ x: rnd(0, W), y: bottom ? H + rnd(4, 60) : rnd(H * .5, H),
-                                r: rnd(1.5, 4.5), vy: rnd(.35, .9), ph: rnd(0, 6.3) });
-
-  function colors() {
-    col = { line: css('--wave-line'), contour: css('--contour'), bubble: css('--bubble') };
-    WAVES.forEach((w) => { w.fill = css(w.c); });
-    if (still) draw();
-  }
-  function resize() {
-    const dpr = Math.min(2, devicePixelRatio || 1);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    bubbles = Array.from({ length: Math.max(14, Math.round(W / 45)) }, () => bubble(false));
-    colors();
-  }
-  const surf = (w, x) => H * w.y + w.amp * Math.sin(x / w.len + t * w.sp)
-                                   + w.amp * .45 * Math.sin(x / (w.len * .47) - t * w.sp * 1.6);
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-
-    // bathymetric contours across the whole page
-    ctx.strokeStyle = col.contour; ctx.lineWidth = 1;
-    for (let k = 0; k < 9; k++) {
-      const base = H * (.06 + k * .075), a = 10 + k * 2, L = 340 - k * 14;
-      ctx.beginPath();
-      for (let x = 0; x <= W + 12; x += 12) {
-        const y = base + a * Math.sin(x / L + k * 1.3 + t * .0016) + a * .5 * Math.sin(x / (L * .37) - k + t * .0011);
-        x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-      }
-      ctx.stroke();
-    }
-
-    // swell
-    for (const w of WAVES) {
-      ctx.beginPath(); ctx.moveTo(0, H);
-      for (let x = 0; x <= W + 8; x += 8) ctx.lineTo(x, surf(w, x));
-      ctx.lineTo(W, H); ctx.closePath();
-      ctx.fillStyle = w.fill; ctx.fill();
-      ctx.beginPath();
-      for (let x = 0; x <= W + 8; x += 8) x ? ctx.lineTo(x, surf(w, x)) : ctx.moveTo(x, surf(w, x));
-      ctx.strokeStyle = col.line; ctx.lineWidth = 1; ctx.stroke();
-    }
-
-    // bubbles
-    ctx.strokeStyle = col.bubble; ctx.lineWidth = 1.2;
-    ctx.beginPath();
-    for (const b of bubbles) { ctx.moveTo(b.x + b.r, b.y); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); }
-    ctx.stroke();
-  }
-  function step(now) {
-    const dt = Math.min(3, (now - (last || now)) / 16.7); last = now; t += dt;
-    for (const b of bubbles) {
-      b.ph += .04 * dt; b.y -= b.vy * dt; b.x += Math.sin(b.ph) * .3 * dt;
-      if (b.y < H * .62) Object.assign(b, bubble(true));
-    }
-    draw();
-    if (!document.hidden) requestAnimationFrame(step);
-  }
-  addEventListener('resize', resize);
-  themeListeners.push(colors);
-  resize();
-  if (!still) {
-    requestAnimationFrame(step);
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) { last = 0; requestAnimationFrame(step); }
-    });
-  }
-})();
 
 
 /* ---------- data shaping ---------- */
