@@ -240,7 +240,9 @@ const CATALOG = [
     desc: 'CFTR variant lookup and cystic fibrosis guide.' },
   { match: /hcs.?atlas/i,           name: 'HCSAtlas',          cat: 'clinic',
     desc: 'Congenital adrenal hyperplasia quick reference.' },
-  { match: /spectr|onco/i,          name: 'Spectres tumoraux', cat: 'clinic',
+  { match: /onco.?h[eé]m/i,         name: 'OncoHeme',          cat: 'clinic',
+    desc: 'Haematological malignancies: genetic anomalies, tests to request and targeted treatments.' },
+  { match: /spectr|atlas.?onco/i,   name: 'Spectres tumoraux', cat: 'clinic',
     desc: 'Hereditary cancer syndromes: tumour spectra by gene or organ.' },
 
   { match: /calculat/i,             name: 'CalculatorGen',     cat: 'lab',

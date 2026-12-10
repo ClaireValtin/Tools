@@ -11,7 +11,7 @@ Tools is a single home page that lists all my web apps in one place, so you don'
 - Variant interpretation: VariantOne, Atelier ACMG, Nomenclature
 - Sanger sequencing: SangerScope, FennecTrace, PrimerScope, GeneDoc
 - Clinical genetics: HPO Picker, PedigreeFes, Idiograms
-- Disease-focused references: GlobinConsole, Mucoviscidose (CFTR), HCSAtlas, Spectres tumoraux (AtlasOnco)
+- Disease-focused references: GlobinConsole, Mucoviscidose (CFTR), HCSAtlas, Spectres tumoraux (AtlasOnco), OncoHeme
 - Lab calculators and inventories
 
 ## How to use
