@@ -26,6 +26,4 @@ Open the link above. Start typing to filter the list, press **Enter** to open th
 
 © 2026 Rehioui Soufiyan. All rights reserved.
 
-You're welcome to explore this code. If you'd like to use, adapt, or share it, please get in touch first: rehiouisoufiyan@gmail.com
-
 If this work helps you, please cite it or link back to this repository.
