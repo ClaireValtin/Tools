@@ -12,7 +12,7 @@ Tools is a single home page that lists all my web apps in one place, so you don'
 - Sanger sequencing: SangerScope, FennecTrace, PrimerScope, GeneDoc
 - Clinical genetics: HPO Picker, PedigreeFes, Idiograms
 - Disease-focused references: GlobinConsole, Mucoviscidose (CFTR), HCSAtlas, Spectres tumoraux (AtlasOnco), OncoHeme, Décodeur MHM (DecodeMHM)
-- Lab calculators and inventories
+- Lab bench: PlateDesign (TRUPCR plate plans and reports), calculators and inventories
 
 ## How to use
 
